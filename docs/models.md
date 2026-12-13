@@ -303,9 +303,15 @@ embedding model carries an **Embedding** badge. From here you can:
   preset, or point the preset at a model that can think. There is no hidden
   downgrade and no silent retry, so a preset that works is one you've actually seen
   work — test it in the Lab before relying on it.
-- Until you apply a config, a model **launches with the engine's automatic memory fitting**
-  (it places the model across GPU/CPU for your card at the app-chosen context size); an
-  applied config replaces that with your measured values.
+- *“I want to try a large model without figuring out which layers belong on the GPU.”*
+  **Load model** lets llama.cpp split the work between the GPU and CPU at the app's chosen
+  context size. With the factory memory settings, untuned models use the engine's default
+  file-backed loading. CPU weights can use available RAM and be read from disk as needed.
+  Generation can slow down when the machine has to reread those weights. Applied and PC-class
+  tunes use their configured loading flags.
+  A successful load is recorded for that model file on this PC. The catalog can show **Fits**
+  while the model is running even if the memory estimate was higher. After unloading, the
+  row still says **Loaded successfully on this PC**.
 - **Tune** a downloaded model — measure its decode speed on your box with custom engine
   flags, then **Apply**. A confirmation first tells you exactly which presets the change
   reaches (they all share the model), then the config is kept **for this model on this
@@ -345,9 +351,15 @@ embedding model carries an **Embedding** badge. From here you can:
   one in (any engine flag can be typed, even one the catalog doesn't list). Rows sit
   **grouped under a heading per source** — *Your applied config* · *PC class
   config* · *Global launch defaults* · *Computed for this PC* — so "what set this
-  switch?" is answered by the section it sits in (values the engine works out for your
-  machine, like GPU layers, are ordinary rows under *Computed for this PC*, and Apply
-  keeps them with the rest). Values are plain text or numbers — **hover a row for what
+  switch?" is answered by the section it sits in. **Load & measure** and **Auto-tune**
+  start with the model's effective launch defaults. On a model using factory memory
+  settings and automatic placement, llama.cpp still chooses the GPU and CPU split
+  for the first measurement. Add a placement switch to try a specific split.
+  Each measurement warms up the model with a short request before timing generation.
+  The speed uses llama.cpp’s decode time. **Load & measure** shows warm-up time
+  separately. If Auto-tune measures only the baseline, it reports that result as
+  a baseline measurement.
+  Values are plain text or numbers — **hover a row for what
   the switch does and which values it accepts** (the KV cache types, for example, accept
   f32, f16, bf16, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1). Speculative decoding (**MTP**)
   turns on automatically for models that support it; set *spec_type* to none (or remove
@@ -411,14 +423,18 @@ embedding model carries an **Embedding** badge. From here you can:
   can never change what the model writes (the main model checks every word the draft
   proposes), so a small file is the right default on every machine, big graphics card
   included: a bigger draft is re-read on every token and takes video memory the main model
-  wants. Every draft the repo ships stays selectable, and **Tune & measure** can time them
+  wants. Every MTP draft the repo ships stays selectable, and **Tune & measure** can time them
   on your box if you want to compare. The draft downloads alongside the model, and the app
   reserves video memory for it when working out how much of the model fits on the card.
+  DFlash uses a separate speculative mode. A model such as Qwen4 with its own MTP head
+  uses that head if an earlier catalog edit paired it with a DFlash file.
   If a repo's only draft uses a format the built-in engine can't run (some models publish a
   draft that only works on other hardware), the form leaves speculative decoding **off** and
   says so, rather than setting up a draft that would fail to load.
   This is how you run a model outside the built-in list.
-- **Edit** a model's details. The memory numbers are **not yours to figure out anymore**:
+- **Edit** a model's details. *“I switched quants and want to check which file Download will fetch.”*
+  After you click **Save**, the catalog shows the saved quant beside the file size. **Download**
+  fetches that quant. The memory numbers are **not yours to figure out anymore**:
   the app computes what a model needs from the model file itself (read the link once and
   every "Needs … GB" you see is derived from the file's own layer and expert structure —
   it updates automatically whenever the app's math improves). Only **embedding models**

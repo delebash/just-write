@@ -222,7 +222,7 @@ test("curated_catalog_and_measured_knowledge_are_jw_data_now", async () => {
   const rows = Object.fromEntries(stores.getModelCatalogStore().list().map((r) => [r.id, r]));
   const expectIds = new Set([...SP.DEFAULT_MODEL_CATALOG_EXTRA.map((d) => d.id), ...SP.JW_CURATED_CATALOG.map((d) => d.id)]);
   expect(new Set(Object.keys(rows))).toEqual(expectIds);
-  expect(SP.JW_CURATED_CATALOG.length).toBe(10);
+  expect(SP.JW_CURATED_CATALOG.length).toBe(11);
 
   // The embed ladder facts (moved with the rows): proven 8B outranks the untested KaLM
   // contender ON PURPOSE; the 4B is the always-eligible CPU band.

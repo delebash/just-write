@@ -958,6 +958,18 @@ export const JW_CURATED_CATALOG = [
      "quality_rank": 14, "architecture": "qwen35", "experts": 0,
      "description": "27B model · 256k context · MTP for faster generation · UD-Q4_K_XL",
      "notes": "Built for 24 GB graphics cards — runs fully on one. A strong general model; its fiction writing is untried in this app, so compare it with the default before switching. Never selected automatically."},
+    // Physical facts from the two UD-Q4_K_M shards. The runner owns every fit and load result.
+    {"id": "qwen4-35b-a3b", "name": "Qwen4 35B A3B",
+     "hf_repo": "unsloth/Qwen4-35B-A3B-GGUF", "quant": "UD-Q4_K_M", "reuse_existing_source": true,
+     "total_params": "35B", "active_params": "3B", "type": "moe", "architecture": "qwen4exp",
+     "mtp": true, "mtp_builtin": true, "trained_ctx": 1048576, "experts": 256,
+     "size_bytes": 35184587040, "size_label": "256x23B",
+     "block_count": 41, "n_kv_heads": 2, "head_count": 16, "embedding_length": 2048,
+     "expert_used_count": 8, "expert_byte_share": 0.9846153846153847,
+     "kv_global_bytes_per_token": 41984, "exps_bytes": 20703084544,
+     "layers_nonexp_bytes": 2055769600, "output_bytes": 544833536,
+     "license": "Apache-2.0", "position": 7,
+     "description": "35B mixture-of-experts model · 3B active parameters · 1M trained context · built-in MTP"},
     // ── Community writing tunes (user-added 2026-07-06; NEVER auto-picked — ranked below the
     // trusted set until a Lab A/B; each row license-verified through its base_model chain) ──
     // DRAFTER REPOINTED 2026-07-25 (measured, 2070S / b10107). This row seeded
