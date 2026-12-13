@@ -314,6 +314,7 @@ export async function createApp(dataDir = null) {
   // catalog at the DB. Nothing else about LLM lives in JustWrite.
   await installLlm(app, {
     db: state.handle,
+    sourceRoot: SOURCE_ROOT,
     featureCatalog: FEATURE_CATALOG,
     featurePrompts: DEFAULT_FEATURE_PROMPTS,
     // Preset seed (2026-07-15 one-source model): the built-in engine presets + the

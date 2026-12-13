@@ -7,6 +7,11 @@ Recent changes worth noticing. Older entries fall off the bottom — see the [Ro
 
 ---
 
+## 2026-12-13
+
+- The sidebar and welcome header now use the **JW** initials.
+- Development builds and renderer tests use the shared Just app configuration.
+
 ## 2026-12-08
 
 **Get back to your manuscript sooner.** When JustWrite finds a finished model in its own AI cache,

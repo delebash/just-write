@@ -129,7 +129,7 @@ You don't have to do these in this order, and you don't have to do all of them. 
 
 ## For developers
 
-JustWrite is open source. The repository lives at **[github.com/delebash/justwrite-app](https://github.com/delebash/justwrite-app)**.
+JustWrite is open source. The repository lives at **[github.com/delebash/just-write](https://github.com/delebash/just-write)**.
 
 If you want to run from source instead of using a packaged installer:
 
@@ -139,7 +139,7 @@ git clone https://github.com/delebash/just-core.git
 (cd just-core/packages/ui && npm install)
 git clone https://github.com/delebash/just-sqlite-sync.git
 (cd just-sqlite-sync && npm install)
-git clone https://github.com/delebash/justwrite-app.git
+git clone https://github.com/delebash/just-write.git
 cd justwrite-app
 npm install
 (cd src-electron && npm install)

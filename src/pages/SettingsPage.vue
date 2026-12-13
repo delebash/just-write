@@ -534,7 +534,7 @@ const lastAutosaveLabel = computed(() => {
 // the desktop runtime's version (Electron's) for the kit's AboutPanel; "" in a browser
 const runtime = hasShell() ? shellVersion() : "";
 // the app's source, which getting-started.md also links
-const SOURCE_URL = "https://github.com/delebash/justwrite-app";
+const SOURCE_URL = "https://github.com/delebash/just-write";
 
 const stats = computed(() => {
   const chapters = Object.keys(project.chapterBody || {}).length;

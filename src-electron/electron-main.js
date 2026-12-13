@@ -52,5 +52,5 @@ runDesktopApp({
   cspAdd: { "img-src": ["https:"] },
   // Updates: the feed is the GitHub releases electron-builder's `publish` names (quasar.config.js);
   // a Mac, which can't install an unsigned update, gets the release's page from here.
-  updates: { releasesUrl: "https://github.com/delebash/justwrite-app/releases" },
+  updates: { releasesUrl: "https://github.com/delebash/just-write/releases" },
 });

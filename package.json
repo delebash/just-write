@@ -1,6 +1,7 @@
 {
   "name": "justwrite",
-  "version": "2.1.2",
+  "repository": "https://github.com/delebash/just-write",
+  "version": "2.1.3",
   "description": "JustWrite — a writing app for novels, with AI assistance from any OpenAI-compatible provider.",
   "homepage": "https://delebash.github.io/justwrite-website/",
   "private": true,
@@ -35,7 +36,7 @@
     "bench:gpu": "npm run bench -- --config bench/harness/configs/gpu.json --autostart",
     "bench:cpu": "npm run bench -- --config bench/harness/configs/cpu.json --autostart",
     "dup": "jscpd",
-    "i18n:docs": "node ../just_ai_i18n_docgen/scripts/node24.js ../just_ai_i18n_docgen/server/src/cli.js extract just-ai-i18n-docgen/config.json --check"
+    "i18n:docs": "node scripts/check-doc-i18n.js"
   },
   "dependencies": {
     "@delebash/core": "file:../just-core/packages/core",
@@ -51,7 +52,7 @@
     "image-size": "^2.1.0",
     "nltk-stopwords": "^1.0.3",
     "qrcode": "^1.5.4",
-    "quasar": "^2.35.2",
+    "quasar": "^2.35.3",
     "simple-statistics": "^8.0.0"
   },
   "devDependencies": {
@@ -61,7 +62,7 @@
     "@internationalized/number": "^3.6.9",
     "@intlify/eslint-plugin-vue-i18n": "^4.5.1",
     "@playwright/test": "1.65.0",
-    "@quasar/app-vite": "^3.10.3",
+    "@quasar/app-vite": "^3.10.4",
     "@sqlite.org/sqlite-wasm": "^3.54.1-build1",
     "@tiptap/vue-3": "^3.33.0",
     "@vitejs/plugin-vue": "^6.0.10",

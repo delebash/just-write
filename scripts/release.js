@@ -151,4 +151,4 @@ console.log("Build started. Watch progress with:");
 console.log("  gh run watch          # picks the latest run");
 console.log("  gh run list -w release.yml");
 console.log("");
-console.log("Or open: https://github.com/delebash/justwrite-app/actions/workflows/release.yml");
+console.log("Or open: https://github.com/delebash/just-write/actions/workflows/release.yml");

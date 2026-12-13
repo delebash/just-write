@@ -281,7 +281,7 @@ Watch with `gh run watch` or open the workflow runs page. A full all-platform bu
 ## Project structure
 
 ```
-justwrite-app/                 ← a Quasar app (the family layout: the kit's docs/app-structure.md §Q)
+just-write/                 ← a Quasar app (the family layout: the kit's docs/app-structure.md §Q)
 ├── AGENTS.md                  ← instructions for any AI working here (commands, invariants, conventions, family rules)
 ├── CLAUDE.md                  ← Claude Code's own lines; imports AGENTS.md
 ├── README.md

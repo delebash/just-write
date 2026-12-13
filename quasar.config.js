@@ -9,6 +9,8 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { defineConfig } from '#q-app'
+import { configureRendererVite } from '../just-core/scripts/lib/renderer-config.js'
+import { refreshServerWorkspace } from '../just-core/scripts/lib/server-workspace.js'
 
 // `npm run` hands an `allow-scripts` setting from the user's .npmrc to every child process as
 // npm_config_allow_scripts, and npm 11 refuses it in the project installs Quasar spawns
@@ -16,6 +18,7 @@ import { defineConfig } from '#q-app'
 delete process.env.npm_config_allow_scripts
 
 const root = import.meta.dirname
+refreshServerWorkspace(root)
 const kitUi = path.resolve(root, '../just-core/packages/ui')
 
 // The licence files the installer carries beside the app — MIT, Apache-2.0 §4(a) and BSD-3-Clause
@@ -91,32 +94,9 @@ export default defineConfig((ctx) => {
       beforeBuild: buildPhoneWorker,
 
       extendViteConf (viteConf) {
-        viteConf.resolve = viteConf.resolve || {}
-        // the in-app server is a module worker (src/phone/boot.js)
+        configureRendererVite(viteConf, { root, kitUi })
+        // The in-app server is a module worker (src/phone/boot.js).
         viteConf.worker = { ...(viteConf.worker || {}), format: 'es' }
-        // The aliased kit imports its peer packages by bare name from its own folder, which has
-        // no node_modules: ONE copy of each comes from this app's (Vue's provide/inject and
-        // reactivity, and Quasar's, break with two).
-        viteConf.resolve.dedupe = [
-          ...(viteConf.resolve.dedupe || []),
-          'vue', 'quasar', '@floating-ui/dom', 'pinia', 'vue-router', 'vue-i18n', 'marked',
-          '@vueuse/core', 'qrcode',
-        ]
-        viteConf.server = viteConf.server || {}
-        // Never watched: the server, the development data folder (Chromium keeps its files
-        // locked — EBUSY), the e2e fixtures (13k files), build output.
-        const ignored = [].concat(viteConf.server.watch?.ignored || [])
-        viteConf.server.watch = {
-          ...(viteConf.server.watch || {}),
-          ignored: [ ...ignored, '**/server/**', '**/data/**', '**/e2e/**', '**/dist/**', '**/release/**' ]
-        }
-        // The dev server reads the repo (docs/ for the Help viewer, node_modules/ for the bundled
-        // fonts) and the sibling kit's UI, consumed from source.
-        viteConf.server.fs = { ...(viteConf.server.fs || {}), allow: [ root, kitUi ] }
-        // The bundled packages' licences, one file beside index.html in every build — the installer
-        // carries it (`notices` above), the headless server and the phone app serve it with the page
-        // (vite.dev/config/build-options#build-license; the template's)
-        viteConf.build = { ...(viteConf.build || {}), license: { fileName: 'THIRD_PARTY_NOTICES.md' } }
         viteConf.define = { ...(viteConf.define || {}), 'import.meta.env.VITE_APP_VERSION': JSON.stringify(version) }
       },
     },
@@ -174,7 +154,7 @@ export default defineConfig((ctx) => {
         // the updater's feed (https://www.electron.build/publish): app-update.yml in the app and
         // latest*.yml beside the installers, written even under -P never; the release workflow
         // uploads them
-        publish: { provider: 'github', owner: 'delebash', repo: 'justwrite-app' },
+        publish: { provider: 'github', owner: 'delebash', repo: 'just-write' },
         // file names without spaces (the package name, the version, the platform; the template's): the
         // feed names each file as written, and GitHub turns an uploaded name's spaces into dots
         // biome-ignore lint/suspicious/noTemplateCurlyInString: electron-builder's own ${…} macros

@@ -199,7 +199,7 @@ html[data-theme="dark"] .titlebar {
   display: grid; place-items: center; color: white;
   font-family: var(--font-serif);
   font-style: italic; font-weight: 600;
-  font-size: 14px; line-height: 1;
+  font-size: 11px; line-height: 1;
   box-shadow: inset 0 -1px 0 rgba(0,0,0,.15);
 }
 :is(.brand, .ob-brand) .brand-name {

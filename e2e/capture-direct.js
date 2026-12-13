@@ -22,7 +22,7 @@ import { findDataRoot, killTree, snapshotDataRoot, startServer } from "../script
 import { Driver } from "./lib/driver.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const OUT_DIR = process.env.JW_SHOTS_DIR || path.resolve(__dirname, "../../justwrite-website/public/screenshots");
+const OUT_DIR = process.env.JW_SHOTS_DIR || path.resolve(__dirname, "../../just-write-website/public/screenshots");
 const BOOK_ZIP = process.env.JW_SHOTS_BOOK || path.resolve(__dirname, "../server/samples/The Salt-Iron Road.zip");
 const WITH_AI = !process.argv.includes("--no-ai");
 const ONLY = (process.env.JW_SHOTS_ONLY || "").split(",").map((s) => s.trim()).filter(Boolean);

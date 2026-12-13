@@ -20,7 +20,7 @@ jobs:
       # ../just-core/packages/ui), so all three are checked out side by side.
       - uses: actions/checkout@v7
         with:
-          path: justwrite-app
+          path: app
       - uses: actions/checkout@v7
         with:
           repository: delebash/just-core
@@ -34,20 +34,20 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: |
-            justwrite-app/package-lock.json
-            justwrite-app/src-capacitor/package-lock.json
-            justwrite-app/e2e/package-lock.json
+            app/package-lock.json
+            app/src-capacitor/package-lock.json
+            app/e2e/package-lock.json
             just-core/packages/core/package-lock.json
             just-sqlite-sync/package-lock.json
       - name: Install
         run: |
           (cd just-core/packages/core && npm ci)
           (cd just-sqlite-sync && npm ci --omit=dev)
-          (cd justwrite-app && npm ci)
-          (cd justwrite-app/src-capacitor && npm ci)
-          (cd justwrite-app/e2e && npm ci)
+          (cd app && npm ci)
+          (cd app/src-capacitor && npm ci)
+          (cd app/e2e && npm ci)
       - name: Build the app for the simulator
-        working-directory: justwrite-app
+        working-directory: app
         run: |
           # Quasar's CLI run as node (app-structure §Q.6): the UI and the in-app server's worker into
           # src-capacitor/www, then `cap sync ios`; --skip-pkg leaves the Xcode build to the next line
@@ -87,7 +87,7 @@ jobs:
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:4723/status >/dev/null && exit 0; sleep 2; done
           echo "Appium did not start"; exit 1
       - name: Run it
-        working-directory: justwrite-app/e2e
+        working-directory: app/e2e
         run: node phone-ios.js "$RUNNER_TEMP/ios"
       - name: Keep the screenshots and the logs
         if: always()
