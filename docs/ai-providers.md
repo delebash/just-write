@@ -351,6 +351,9 @@ These are optional refinements. The defaults are reasonable for almost every cas
 
 ## Loaded models & GPU memory (built-in engine)
 
+If JustWrite warms your default local model at startup, **Continue without waiting**
+lets you open the app as soon as the warm-up screen appears. The model loads in the background.
+
 The bundled engine can keep more than one model in GPU memory at once — for example your chat model and the small embedding model that powers *Ask the book* — so it doesn't have to reload a model every time you switch tasks. When you **Edit** the **Built-in** provider, the **Local engine** card shows a **Loaded models** panel with:
 
 - **What's loaded right now** — each model the engine is holding and its state: *loaded* and ready, *sleeping* after sitting idle, or an error if a model failed to start (a failed model stays listed here so you can see what went wrong instead of it vanishing silently), plus how much context and GPU memory each one is using.
